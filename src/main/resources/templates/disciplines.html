@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дисциплины</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>📚 Кафедра информационных технологий</h1>
+    <p>Дисциплины и методические материалы</p>
+</div>
+<div class="menu">
+    <a href="/">🏠 Главная</a>
+    <a href="/disciplines">📖 Дисциплины</a>
+    <a href="/curricula">📋 Учебные планы</a>
+    <a href="/contacts">👤 Контакты</a>
+</div>
+<div class="container">
+    <div class="block">
+        <h2>🔍 Поиск дисциплин</h2>
+        <form th:action="@{/disciplines/search}" method="post" class="search-form">
+            <input type="text" name="keyword" placeholder="Введите название или преподавателя..." th:value="${keyword}">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+    <div class="block">
+        <h2>📋 Фильтр по учебному плану</h2>
+        <form th:action="@{/disciplines/filter}" method="get" class="filter-form">
+            <select name="curriculumId" onchange="this.form.submit()">
+                <option value="0">Все учебные планы</option>
+                <option th:each="curriculum : ${curricula}" th:value="${curriculum.id}" th:text="${curriculum.name}"></option>
+            </select>
+        </form>
+    </div>
+    <div class="block">
+        <h2>📖 Список дисциплин</h2>
+        <div th:if="${#lists.isEmpty(disciplines)}">
+            <p class="no-data">Дисциплин не найдено</p>
+        </div>
+        <table th:if="${!#lists.isEmpty(disciplines)}" class="table">
+            <thead>
+            <tr>
+                <th>Название</th>
+                <th>Преподаватель</th>
+                <th>Семестр</th>
+                <th>Учебный план</th>
+                <th>Действие</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="discipline : ${disciplines}">
+                <td th:text="${discipline.name}"></td>
+                <td th:text="${discipline.teacher}"></td>
+                <td th:text="${discipline.semester}"></td>
+                <td th:text="${discipline.curriculum.name}"></td>
+                <td>
+                    <a th:href="@{/disciplines/{id}(id=${discipline.id})}" class="btn">Просмотреть</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="footer">
+    📞 Телефон консультанта для помощи: <strong>+7 (800) 555-35-35</strong>
+</div>
+</body>
+</html>

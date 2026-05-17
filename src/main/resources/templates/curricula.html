@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебные планы</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>📚 Кафедра информационных технологий</h1>
+    <p>Учебные планы</p>
+</div>
+<div class="menu">
+    <a href="/">🏠 Главная</a>
+    <a href="/disciplines">📖 Дисциплины</a>
+    <a href="/curricula">📋 Учебные планы</a>
+    <a href="/contacts">👤 Контакты</a>
+</div>
+<div class="container">
+    <div class="block">
+        <h2>📋 Список учебных планов</h2>
+        <div th:if="${#lists.isEmpty(curricula)}">
+            <p class="no-data">Учебные планы отсутствуют</p>
+        </div>
+        <div th:each="curriculum : ${curricula}" class="curriculum-detail-item">
+            <h3 th:text="${curriculum.name}"></h3>
+            <p><span class="label">Код направления:</span> <span class="direction-code" th:text="${curriculum.directionCode}"></span></p>
+            <p class="description" th:text="${curriculum.description}"></p>
+        </div>
+    </div>
+</div>
+<div class="footer">
+    📞 Телефон консультанта для помощи: <strong>+7 (800) 555-35-35</strong>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали дисциплины</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>📚 Кафедра информационных технологий</h1>
+    <p>Детальная информация о дисциплине</p>
+</div>
+<div class="menu">
+    <a href="/">🏠 Главная</a>
+    <a href="/disciplines">📖 Дисциплины</a>
+    <a href="/curricula">📋 Учебные планы</a>
+    <a href="/contacts">👤 Контакты</a>
+</div>
+<div class="container">
+    <div class="block">
+        <h2 th:text="${discipline.name}"></h2>
+        <p><span class="label">Преподаватель:</span> <span th:text="${discipline.teacher}"></span></p>
+        <p><span class="label">Семестр:</span> <span th:text="${discipline.semester}"></span></p>
+        <p><span class="label">Учебный план:</span> <span th:text="${discipline.curriculum.name}"></span></p>
+    </div>
+    <div class="block">
+        <h2>📄 Рабочая программа (РПД)</h2>
+        <pre class="content" th:text="${discipline.rpdContent}"></pre>
+    </div>
+    <div class="block">
+        <h2>📝 Фонд оценочных средств (ФОС)</h2>
+        <pre class="content" th:text="${discipline.fosContent}"></pre>
+    </div>
+    <a href="/disciplines" class="btn">← Назад к списку</a>
+</div>
+<div class="footer">
+    📞 Телефон консультанта для помощи: <strong>+7 (800) 555-35-35</strong>
+</div>
+</body>
+</html>

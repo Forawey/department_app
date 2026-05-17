@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>📚 Кафедра информационных технологий</h1>
+    <p>Контактная информация</p>
+</div>
+<div class="menu">
+    <a href="/">🏠 Главная</a>
+    <a href="/disciplines">📖 Дисциплины</a>
+    <a href="/curricula">📋 Учебные планы</a>
+    <a href="/contacts">👤 Контакты</a>
+</div>
+<div class="container">
+    <div class="block">
+        <h2>👤 Заведующие кафедрой</h2>
+        <div th:if="${#lists.isEmpty(heads)}">
+            <p class="no-data">Нет данных о заведующих</p>
+        </div>
+        <div th:each="head : ${heads}" class="contact-card">
+            <h3 th:text="${head.fullName}"></h3>
+            <p><span class="label">Телефон:</span> <span th:text="${head.phone}"></span></p>
+            <p><span class="label">Email:</span> <span th:text="${head.email}"></span></p>
+            <p><span class="label">Кабинет:</span> <span th:text="${head.cabinet}"></span></p>
+        </div>
+    </div>
+</div>
+<div class="footer">
+    📞 Телефон консультанта для помощи: <strong>+7 (800) 555-35-35</strong>
+</div>
+</body>
+</html>

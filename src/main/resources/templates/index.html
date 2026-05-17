@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафедра ВУЗа - Главная</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>📚 Кафедра информационных технологий</h1>
+    <p>Автоматизированная система доступа к методическим материалам</p>
+</div>
+<div class="menu">
+    <a href="/">🏠 Главная</a>
+    <a href="/disciplines">📖 Дисциплины</a>
+    <a href="/curricula">📋 Учебные планы</a>
+    <a href="/contacts">👤 Контакты</a>
+</div>
+<div class="container">
+    <div class="block">
+        <h2>👤 Заведующий кафедрой</h2>
+        <div th:if="${head != null}">
+            <p><span class="label">ФИО:</span> <span th:text="${head.fullName}"></span></p>
+            <p><span class="label">Телефон:</span> <span th:text="${head.phone}"></span></p>
+            <p><span class="label">Email:</span> <span th:text="${head.email}"></span></p>
+            <p><span class="label">Кабинет:</span> <span th:text="${head.cabinet}"></span></p>
+        </div>
+        <div th:if="${head == null}">
+            <p class="no-data">Информация о заведующем отсутствует</p>
+        </div>
+    </div>
+    <div class="block">
+        <h2>📋 Учебные планы</h2>
+        <div th:if="${#lists.isEmpty(curricula)}">
+            <p class="no-data">Учебные планы отсутствуют</p>
+        </div>
+        <div th:each="curriculum : ${curricula}" class="curriculum-item">
+            <p>
+                <strong th:text="${curriculum.name}"></strong>
+                <span class="direction-code" th:text="${curriculum.directionCode}"></span>
+            </p>
+            <p class="description" th:text="${curriculum.description}"></p>
+        </div>
+    </div>
+    <div class="block">
+        <h2>🔍 Последние поисковые запросы</h2>
+        <div th:if="${#lists.isEmpty(history)}">
+            <p class="no-data">История запросов пуста</p>
+        </div>
+        <div th:each="query : ${history}" class="history-item">
+            <p>
+                <strong th:text="${query.queryText}"></strong>
+                <span class="query-date" th:text="${#temporals.format(query.queryDate, 'dd.MM.yyyy HH:mm')}"></span>
+            </p>
+        </div>
+    </div>
+</div>
+<div class="footer">
+    📞 Телефон консультанта для помощи: <strong>+7 (800) 555-35-35</strong>
+</div>
+</body>
+</html>

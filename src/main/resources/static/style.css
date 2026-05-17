@@ -1,0 +1,146 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+.header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+.menu {
+    background-color: #34495e;
+    padding: 10px;
+    text-align: center;
+}
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+}
+.menu a:hover {
+    text-decoration: underline;
+}
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px 80px 20px;
+}
+.block {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.block h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+.footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+}
+.label {
+    font-weight: bold;
+    color: #555;
+}
+.direction-code {
+    background-color: #3498db;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.no-data {
+    color: #999;
+    font-style: italic;
+}
+.description {
+    color: #666;
+}
+.query-date {
+    color: #999;
+    font-size: 12px;
+}
+.curriculum-item, .history-item, .contact-card, .curriculum-detail-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+.curriculum-item:last-child, .history-item:last-child, .contact-card:last-child, .curriculum-detail-item:last-child {
+    border-bottom: none;
+}
+.search-form, .filter-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.search-form input, .filter-form select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    flex: 1;
+}
+.search-form button, .btn {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+.search-form button:hover, .btn:hover {
+    background-color: #2980b9;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.table th, .table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+.table tr:hover {
+    background-color: #f9f9f9;
+}
+.content {
+    white-space: pre-wrap;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 4px;
+    border-left: 4px solid #3498db;
+    line-height: 1.6;
+}
+.contact-card h3 {
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+}
+.curriculum-detail-item h3 {
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+}
