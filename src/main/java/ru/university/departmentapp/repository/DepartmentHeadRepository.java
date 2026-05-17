@@ -7,7 +7,6 @@ import ru.university.departmentapp.model.DepartmentHead;
 @Repository
 public interface DepartmentHeadRepository extends JpaRepository<DepartmentHead, Long> {
 
-    // Найти первого заведующего (для отображения на главной странице)
     DepartmentHead findFirstByOrderByIdAsc();
 
 }

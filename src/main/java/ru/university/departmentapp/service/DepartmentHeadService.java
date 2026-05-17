@@ -17,12 +17,10 @@ public class DepartmentHeadService {
         this.departmentHeadRepository = departmentHeadRepository;
     }
 
-    // Получить всех заведующих (для страницы контактов)
     public List<DepartmentHead> getAllHeads() {
         return departmentHeadRepository.findAll();
     }
 
-    // Получить первого заведующего (для главной страницы)
     public DepartmentHead getFirstHead() {
         return departmentHeadRepository.findFirstByOrderByIdAsc();
     }

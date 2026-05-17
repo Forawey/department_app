@@ -17,7 +17,6 @@ public class QueryHistoryService {
         this.queryHistoryRepository = queryHistoryRepository;
     }
 
-    // Получить всю историю запросов (новые сверху)
     public List<QueryHistory> getAllHistory() {
         return queryHistoryRepository.findAllByOrderByQueryDateDesc();
     }

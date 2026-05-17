@@ -18,12 +18,10 @@ public class CurriculumService {
         this.curriculumRepository = curriculumRepository;
     }
 
-    // Получить все учебные планы
     public List<Curriculum> getAllCurricula() {
         return curriculumRepository.findAll();
     }
 
-    // Найти учебный план по ID
     public Optional<Curriculum> getCurriculumById(Long id) {
         return curriculumRepository.findById(id);
     }
